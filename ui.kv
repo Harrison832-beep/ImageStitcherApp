@@ -1,0 +1,313 @@
+#:import Factory kivy.factory.Factory
+WindowManager:
+    MainMenu:
+    ExampleImagesWindow:
+    ImageChooserWindow:
+    VideoChooserWindow:
+
+<MessageDialog@Popup>:
+    auto_dismiss: True
+    size_hint: (None, None)
+    
+    BoxLayout:
+        orientation: "vertical"
+
+        Label:
+            id: content
+            size_hint: (1, 1)
+            text: ""
+            halign: "left"
+        
+        Label:
+            id: hint
+            text: "(click anywhere to dismiss)"
+
+<Button>
+    # {'x', 'y', 'top', 'bottom', 'left', 'right'}
+    font_size: 16
+    size_hint: (0.3, 0.1)
+
+<Image>
+    allow_stretch: True
+    keep_ratio: True
+
+<MainMenu>:
+    name: "main"
+
+    BoxLayout:
+        orientation: "vertical"
+        size: root.width, root.height
+        
+        Image:
+            source: "images/frontpage.jpg"
+            
+            size_hint: (1, 1)
+            pos_hint: {'y': 0}
+            
+        Button:
+            text: "Example Image Set"
+            pos_hint: {'center_x': .5}
+            on_release: 
+                app.root.current = 'exampleImages'
+                root.manager.transition.direction = 'left'
+
+        Button:
+            text: "Use Your Images"
+            pos_hint: {'center_x': .5}
+            on_release: 
+                app.root.current = 'imageChooser'
+                root.manager.transition.direction = 'left'
+
+        Button:
+            text: "Use Your Short Video"
+            pos_hint: {'center_x': .5}
+            on_release: 
+                app.root.current = 'videoChooser'
+                root.manager.transition.direction = 'left'
+        
+        Button:
+            text: 'Exit'
+            pos_hint: {'center_x': .5}
+            on_release: app.stop()
+
+
+<ExampleImagesWindow>:
+    name: "exampleImages"
+
+    BoxLayout:
+        orientation: "vertical"
+        size: root.width, root.height
+
+        GridLayout:
+            cols: 5
+            rows: 2
+            padding: 50
+            spacing: 20
+            BoxLayout:
+                orientation: "vertical"
+                Image:
+                    source: "images/carmel-00.png"
+
+                Button:
+                    size_hint: (1, 0.3)
+                    text: "Carmel"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+
+                Image:
+                    source: "images/diamondhead-00.png"
+                Button:
+                    id: "diamondhead"
+                    size_hint: (1, 0.3)
+                    text: "Diamond Head"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+                
+                Image:
+                    source: "images/fishbowl-00.png"
+                Button:
+                    id: "fishbowl"
+                    size_hint: (1, 0.3)
+                    text: "Fish Bowl"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+
+                Image:
+                    source: "images/goldengate-00.png"
+                Button:
+                    id: "goldengate"
+                    size_hint: (1, 0.3)
+                    text: "Golden Gate"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+
+                Image:
+                    source: "images/halfdome-00.png"
+                Button:
+                    id: "halfdome"
+                    size_hint: (1, 0.3)
+                    text: "Half Dome"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+
+                Image:
+                    source: "images/hotel-00.png"
+                Button:
+                    id: "hotel"
+                    size_hint: (1, 0.3)
+                    text: "Hotel"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+
+                Image:
+                    source: "images/office-00.png"
+                Button:
+                    id: "office"
+                    size_hint: (1, 0.3)
+                    text: "Office"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+
+                Image:
+                    source: "images/rio-00.png"
+                Button:
+                    id: "rio"
+                    size_hint: (1, 0.3)
+                    text: "Rio"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+
+                Image:
+                    source: "images/shanghai-00.png"
+                Button:
+                    id: "shanghai"
+                    size_hint: (1, 0.3)
+                    text: "Shanghai"
+                    on_release: root.on_stitch_example(self)
+
+            BoxLayout:
+                orientation: "vertical"
+
+                Image:
+                    source: "images/yard-00.png"
+                Button:
+                    id: "yard"
+                    size_hint: (1, 0.3)
+                    text: "Yard"
+                    on_release: root.on_stitch_example(self)
+            
+        BoxLayout:
+            size_hint: (1, 0.3)
+            Label:
+                text:"Simple Blender"
+                font_size: 16
+            CheckBox:
+                group: "Blender"
+                on_active: root.on_select_blender(self, self.active, False)
+            
+            Label:
+                text: "Multiband Blender"
+                font_size: 16
+            CheckBox:
+                group: "Blender"
+                on_active: root.on_select_blender(self, self.active, True)
+
+        Button:
+            text: "Go Back"
+            pos_hint: {'center_x': .5}
+            on_release: 
+                app.root.current = 'main'
+                root.manager.transition.direction = 'right'
+
+
+
+
+<ImageChooserWindow>:
+    name: "imageChooser"
+    
+    BoxLayout:
+        orientation: "vertical"
+        size: root.width, root.height
+        # Creating the File list / icon view
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: (1, 0.8)
+            # Creating Icon view other side
+            BoxLayout:
+
+                FileChooserIconView:
+                    id: filechooser
+                    multiselect: True
+                    on_selection: root.select(filechooser.selection)
+            
+            BoxLayout:
+                size_hint: (1, 0.5)
+                Label:
+                    text:"Simple Blender"
+                    font_size: 16
+                CheckBox:
+                    group: "Blender"
+                    on_active: root.on_select_blender(self, self.active, False)
+                
+                Label:
+                    text: "Multiband Blender"
+                    font_size: 16
+                CheckBox:
+                    group: "Blender"
+                    on_active: root.on_select_blender(self, self.active, True)
+
+        Button:
+            text: "Stitch!"
+            pos_hint: {'center_x': .5}
+            on_release: root.stitch_images()
+
+        Button:
+            text: "Go Back"
+            pos_hint: {'center_x': .5}
+            on_release: 
+                app.root.current = 'main'
+                root.manager.transition.direction = 'right'
+
+
+<VideoChooserWindow>:
+    name: "videoChooser"
+    
+    BoxLayout:
+        orientation: "vertical"
+        size: root.width, root.height
+        # Creating the File list / icon view
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: (1, 0.8)
+            # Creating Icon view other side
+            BoxLayout:
+
+                FileChooserIconView:
+                    id: filechooser
+                    on_selection: root.select(filechooser.selection)
+            
+            BoxLayout:
+                size_hint: (1, 0.5)
+                Label:
+                    text:"Simple Blender"
+                    font_size: 16
+                CheckBox:
+                    group: "Blender"
+                    on_active: root.on_select_blender(self, self.active, False)
+                
+                Label:
+                    text: "Multiband Blender"
+                    font_size: 16
+                CheckBox:
+                    group: "Blender"
+                    on_active: root.on_select_blender(self, self.active, True)
+                
+        Button:
+            text: "Stitch!"
+            pos_hint: {'center_x': .5}
+            on_release: root.stitch_images()
+
+        Button:
+            text: "Go Back"
+            pos_hint: {'center_x': .5}
+            on_release: 
+                app.root.current = 'main'
+                root.manager.transition.direction = 'right'
+
+
